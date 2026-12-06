@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Cadence lock files, run directories and generated data
+*.cdslck*
+.cadence/
+av_extracted/
+*_RUN/
+svdb/
+psf/
+*.log
