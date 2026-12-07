@@ -9,3 +9,6 @@ av_extracted/
 svdb/
 psf/
 *.log
+**/maestro/results/
+**/maestro/history/
+thumbnail_*.png

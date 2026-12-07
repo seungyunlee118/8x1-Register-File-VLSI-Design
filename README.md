@@ -206,11 +206,27 @@ Three choices make the test hard to pass by accident:
 ```
 .
 ├── README.md
+├── cadence/
+│   ├── cds.lib         # library definitions (paths from environment variables)
+│   └── project/        # OpenAccess library: schematics, symbols, testbenches, ADE setups
+│       ├── RF8x1  REG1  DEC3to8  MUX8          # top level and blocks
+│       ├── Project1  MUX2  AND4  INV           # dynamic DFF and gates
+│       └── TB_RF  TB_MUX8  TB_DEC3to8          # testbenches
+├── netlist/
+│   └── RF8x1.cdl       # hierarchical CDL netlist, readable without Virtuoso
+├── stimulus/
+│   ├── *.pwl           # input waveforms of the 43-cycle test
+│   └── test_plan.txt   # address, data, expected Dout and register contents per cycle
 └── docs/
-    └── images/     # block diagram, schematics, testbenches, waveforms
+    └── images/         # block diagram, schematics, testbenches, waveforms
 ```
 
-The Cadence library (schematics, symbols and testbenches) and the PWL stimulus files of the 43-cycle test will be added in a later update.
+### Opening the library
+
+1. Set `SKY130_PDK_ROOT` to a Virtuoso SKY130 PDK that provides the library `sky130_fd_pr_main`. The PDK is not included here.
+2. Start Virtuoso in `cadence/`. `cds.lib` defines the library `project`; keep this name, because the schematics refer to their cells by it.
+3. In `TB_RF`, point the eight `vpwlf` sources (A0–A2, R0–R2, WE, Din) to the files in `stimulus/`. They store absolute paths from the original machine.
+4. In the ADE setup (`maestro` view), set the model file to `sky130.lib.spice` of your PDK, section `tt`, `ss` or `ff`.
 
 ## Author
 

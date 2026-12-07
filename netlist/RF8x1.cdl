@@ -1,0 +1,165 @@
+************************************************************************
+* auCdl Netlist:
+* 
+* Library Name:  project
+* Top Cell Name: RF8x1
+* View Name:     schematic
+* Netlisted on:  Dec  7 13:43:36 2026
+************************************************************************
+
+*.BIPOLAR
+*.RESI = 2000 
+*.RESVAL
+*.CAPVAL
+*.DIOPERI
+*.DIOAREA
+*.EQUATION
+*.SCALE METER
+*.MEGA
+.PARAM
+
+
+
+************************************************************************
+* Library Name: project
+* Cell Name:    INV
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT INV A VDD VSS Y
+*.PININFO A:I Y:O VDD:B VSS:B
+MPM0 Y A VDD VDD pfet_01v8 W=1.68u L=150n M=1
+MNM0 Y A VSS VSS nfet_01v8 W=840n L=150n M=1
+.ENDS
+
+************************************************************************
+* Library Name: project
+* Cell Name:    AND4
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT AND4 IN0 IN1 IN2 IN3 VDD VSS Y
+*.PININFO IN0:I IN1:I IN2:I IN3:I Y:O VDD:B VSS:B
+MPM5 Y NY VDD VDD pfet_01v8 W=1.68u L=150n M=1
+MPM4 NY IN3 VDD VDD pfet_01v8 W=840n L=150n M=1
+MPM3 NY IN2 VDD VDD pfet_01v8 W=840n L=150n M=1
+MPM2 NY IN1 VDD VDD pfet_01v8 W=840n L=150n M=1
+MPM1 NY IN0 VDD VDD pfet_01v8 W=840n L=150n M=1
+MNM5 Y NY VSS VSS nfet_01v8 W=840n L=150n M=1
+MNM4 net17 IN3 VSS VSS nfet_01v8 W=840n L=150n M=1
+MNM3 net12 IN2 net17 VSS nfet_01v8 W=840n L=150n M=1
+MNM2 net7 IN1 net12 VSS nfet_01v8 W=840n L=150n M=1
+MNM1 NY IN0 net7 VSS nfet_01v8 W=840n L=150n M=1
+.ENDS
+
+************************************************************************
+* Library Name: project
+* Cell Name:    DEC3to8
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT DEC3to8 A0 A1 A2 VDD VSS WE WE0 WE1 WE2 WE3 WE4 WE5 WE6 WE7
+*.PININFO A0:I A1:I A2:I WE:I WE0:O WE1:O WE2:O WE3:O WE4:O WE5:O WE6:O WE7:O 
+*.PININFO VDD:B VSS:B
+XI2 A2 VDD VSS A2B / INV
+XI1 A1 VDD VSS A1B / INV
+XI0 A0 VDD VSS A0B / INV
+XI10 WE A2 A1 A0 VDD VSS WE7 / AND4
+XI9 WE A2 A1 A0B VDD VSS WE6 / AND4
+XI8 WE A2 A1B A0 VDD VSS WE5 / AND4
+XI7 WE A2 A1B A0B VDD VSS WE4 / AND4
+XI6 WE A2B A1 A0 VDD VSS WE3 / AND4
+XI5 WE A2B A1 A0B VDD VSS WE2 / AND4
+XI4 WE A2B A1B A0 VDD VSS WE1 / AND4
+XI3 WE A2B A1B A0B VDD VSS WE0 / AND4
+.ENDS
+
+************************************************************************
+* Library Name: project
+* Cell Name:    MUX2
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT MUX2 I0 I1 S SB VDD VSS Y
+*.PININFO I0:I I1:I S:I SB:I Y:O VDD:B VSS:B
+MPM7 I1 SB Y VDD pfet_01v8 W=840n L=150n M=1
+MPM6 I0 S Y VDD pfet_01v8 W=840n L=150n M=1
+MNM7 I1 S Y VSS nfet_01v8 W=840n L=150n M=1
+MNM6 I0 SB Y VSS nfet_01v8 W=840n L=150n M=1
+.ENDS
+
+************************************************************************
+* Library Name: project
+* Cell Name:    MUX8
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT MUX8 Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 R0 R1 R2 VDD VSS Y
+*.PININFO Q0:I Q1:I Q2:I Q3:I Q4:I Q5:I Q6:I Q7:I R0:I R1:I R2:I Y:O VDD:B 
+*.PININFO VSS:B
+XI6 Y03 Y47 R2 R2B VDD VSS YT / MUX2
+XI5 Y45 Y67 R1 R1B VDD VSS Y47 / MUX2
+XI4 Y01 Y23 R1 R1B VDD VSS Y03 / MUX2
+XI3 Q6 Q7 R0 R0B VDD VSS Y67 / MUX2
+XI2 Q4 Q5 R0 R0B VDD VSS Y45 / MUX2
+XI1 Q2 Q3 R0 R0B VDD VSS Y23 / MUX2
+XI0 Q0 Q1 R0 R0B VDD VSS Y01 / MUX2
+XI12 R1 VDD VSS R1B / INV
+XI13 R2 VDD VSS R2B / INV
+XI9 R0 VDD VSS R0B / INV
+XI8 YB VDD VSS Y / INV
+XI7 YT VDD VSS YB / INV
+.ENDS
+
+************************************************************************
+* Library Name: project
+* Cell Name:    Project1
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT Project1 CLK CLKB D Q VDD VSS
+*.PININFO CLK:I CLKB:I D:I Q:O VDD:B VSS:B
+MPM3 Q B VDD VDD pfet_01v8 W=1.68u L=150n M=1
+MPM2 X CLKB B VDD pfet_01v8 W=840n L=150n M=1
+MPM1 X A VDD VDD pfet_01v8 W=1.68u L=150n M=1
+MPM0 D CLK A VDD pfet_01v8 W=840n L=150n M=1
+MNM4 Q B VSS VSS nfet_01v8 W=840n L=150n M=1
+MNM3 X CLK B VSS nfet_01v8 W=840n L=150n M=1
+MNM2 X A VSS VSS nfet_01v8 W=840n L=150n M=1
+MNM1 D CLKB A VSS nfet_01v8 W=840n L=150n M=1
+.ENDS
+
+************************************************************************
+* Library Name: project
+* Cell Name:    REG1
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT REG1 CLK CLKB Din Q VDD VSS WE
+*.PININFO CLK:I CLKB:I Din:I WE:I Q:O VDD:B VSS:B
+XI0 WE VDD VSS net2 / INV
+XI1 Q Din WE net2 VDD VSS DM / MUX2
+XI2 CLK CLKB DM Q VDD VSS / Project1
+.ENDS
+
+************************************************************************
+* Library Name: project
+* Cell Name:    RF8x1
+* View Name:    schematic
+************************************************************************
+
+.SUBCKT RF8x1 A0 A1 A2 CLK CLKB Din Dout R0 R1 R2 VDD VSS WE
+*.PININFO A0:I A1:I A2:I CLK:I CLKB:I Din:I R0:I R1:I R2:I WE:I Dout:O VDD:B 
+*.PININFO VSS:B
+XI0 A0 A1 A2 VDD VSS WE WE0 WE1 WE2 WE3 WE4 WE5 WE6 WE7 / DEC3to8
+XI1 Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 R0 R1 R2 VDD VSS Dout / MUX8
+XI10 CLK CLKB Din Q6 VDD VSS WE6 / REG1
+XI9 CLK CLKB Din Q5 VDD VSS WE5 / REG1
+XI8 CLK CLKB Din Q4 VDD VSS WE4 / REG1
+XI11 CLK CLKB Din Q7 VDD VSS WE7 / REG1
+XI6 CLK CLKB Din Q3 VDD VSS WE3 / REG1
+XI5 CLK CLKB Din Q2 VDD VSS WE2 / REG1
+XI4 CLK CLKB Din Q1 VDD VSS WE1 / REG1
+XI3 CLK CLKB Din Q0 VDD VSS WE0 / REG1
+.ENDS
+

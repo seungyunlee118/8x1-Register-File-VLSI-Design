@@ -1,0 +1,4 @@
+DEFINE analogLib         $CDSHOME/tools/dfII/etc/cdslib/artist/analogLib
+DEFINE basic             $CDSHOME/tools/dfII/etc/cdslib/basic
+DEFINE sky130_fd_pr_main $SKY130_PDK_ROOT/libs/sky130_fd_pr_main
+DEFINE project           ./project

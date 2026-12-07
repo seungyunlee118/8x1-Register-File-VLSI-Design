@@ -1,0 +1,44 @@
+vectors: 43  tstop >= 43 ns
+j= 0 W1 WE=1 A=0 Din=1 R=7 Dout=None mem=1-------
+j= 1 W1 WE=1 A=1 Din=0 R=0 Dout=1 mem=10------
+j= 2 W1 WE=1 A=2 Din=1 R=1 Dout=0 mem=101-----
+j= 3 W1 WE=1 A=3 Din=1 R=2 Dout=1 mem=1011----
+j= 4 W1 WE=1 A=4 Din=0 R=3 Dout=1 mem=10110---
+j= 5 W1 WE=1 A=5 Din=0 R=4 Dout=0 mem=101100--
+j= 6 W1 WE=1 A=6 Din=1 R=5 Dout=0 mem=1011001-
+j= 7 W1 WE=1 A=7 Din=0 R=6 Dout=1 mem=10110010
+j= 8 R1 WE=0 A=0 Din=0 R=0 Dout=1 mem=10110010
+j= 9 R1 WE=0 A=1 Din=1 R=1 Dout=0 mem=10110010
+j=10 R1 WE=0 A=2 Din=0 R=2 Dout=1 mem=10110010
+j=11 R1 WE=0 A=3 Din=0 R=3 Dout=1 mem=10110010
+j=12 R1 WE=0 A=4 Din=1 R=4 Dout=0 mem=10110010
+j=13 R1 WE=0 A=5 Din=1 R=5 Dout=0 mem=10110010
+j=14 R1 WE=0 A=6 Din=0 R=6 Dout=1 mem=10110010
+j=15 R1 WE=0 A=7 Din=1 R=7 Dout=0 mem=10110010
+j=16 W2 WE=1 A=7 Din=1 R=0 Dout=1 mem=10110011
+j=17 W2 WE=1 A=6 Din=0 R=7 Dout=1 mem=10110001
+j=18 W2 WE=1 A=5 Din=1 R=6 Dout=0 mem=10110101
+j=19 W2 WE=1 A=4 Din=1 R=5 Dout=1 mem=10111101
+j=20 W2 WE=1 A=3 Din=0 R=4 Dout=1 mem=10101101
+j=21 W2 WE=1 A=2 Din=0 R=3 Dout=0 mem=10001101
+j=22 W2 WE=1 A=1 Din=1 R=2 Dout=0 mem=11001101
+j=23 W2 WE=1 A=0 Din=0 R=1 Dout=1 mem=01001101
+j=24 R2 WE=0 A=5 Din=0 R=5 Dout=1 mem=01001101
+j=25 R2 WE=0 A=2 Din=1 R=2 Dout=0 mem=01001101
+j=26 R2 WE=0 A=7 Din=0 R=7 Dout=1 mem=01001101
+j=27 R2 WE=0 A=0 Din=1 R=0 Dout=0 mem=01001101
+j=28 R2 WE=0 A=3 Din=1 R=3 Dout=0 mem=01001101
+j=29 R2 WE=0 A=6 Din=1 R=6 Dout=0 mem=01001101
+j=30 R2 WE=0 A=1 Din=0 R=1 Dout=1 mem=01001101
+j=31 R2 WE=0 A=4 Din=0 R=4 Dout=1 mem=01001101
+j=32 W3 WE=1 A=3 Din=1 R=3 Dout=0 mem=01011101
+j=33 W3 WE=1 A=3 Din=0 R=3 Dout=1 mem=01001101
+j=34 W3 WE=1 A=3 Din=1 R=3 Dout=0 mem=01011101
+j=35 R3 WE=0 A=0 Din=1 R=0 Dout=0 mem=01011101
+j=36 R3 WE=0 A=1 Din=0 R=1 Dout=1 mem=01011101
+j=37 R3 WE=0 A=2 Din=1 R=2 Dout=0 mem=01011101
+j=38 R3 WE=0 A=3 Din=0 R=3 Dout=1 mem=01011101
+j=39 R3 WE=0 A=4 Din=0 R=4 Dout=1 mem=01011101
+j=40 R3 WE=0 A=5 Din=0 R=5 Dout=1 mem=01011101
+j=41 R3 WE=0 A=6 Din=1 R=6 Dout=0 mem=01011101
+j=42 R3 WE=0 A=7 Din=0 R=7 Dout=1 mem=01011101
